@@ -1,7 +1,8 @@
 # Version-track exemptions for `celestia-devtools verify-versions` (the trunk
 # Verify-Versions workflow). Everything not listed here must sit on the
 # workspace baseline (`version.workspace = true`; the value itself is defined
-# once, in the root Cargo.toml — deliberately not repeated here).
+# once, in the root Cargo.toml — repeated only as the `[track] cargo` pin at the
+# end, so that a change to that one line is drift and not a new baseline).
 
 [exempt.cargo]
 # Intentionally-failing compile probes: the crate exists to be compiled and
@@ -10,3 +11,10 @@
 # Pre-0.1 demonstration crates under the examples/ segment are already skipped
 # by the tool; pinned here so the intent is explicit rather than implicit.
 "examples/*" = "demonstration crates, never published"
+
+[track]
+# The cargo line, pinned. With the baseline inferred from the root Cargo.toml,
+# a change to that one line agrees with its own baseline and the gate stays
+# green (workspace survey 2026-11-29, ledger L14352). A release that moves the
+# root version moves this pin in the same commit.
+cargo = "0.1.0"
