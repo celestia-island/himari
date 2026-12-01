@@ -10,3 +10,5 @@ probe-build.log
 # Python bytecode (the staging-budget launcher must never commit a .pyc)
 __pycache__/
 *.pyc
+# mimosa security-scan state
+.mimosa/
