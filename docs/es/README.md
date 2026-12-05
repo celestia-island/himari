@@ -35,21 +35,21 @@ once the logo lands, then drop this comment. -->
 
 <div align="center">
 
-[简体中文](./docs/zh-Hans/README.md) ·
-[繁體中文](./docs/zh-Hant/README.md) ·
-[日本語](./docs/ja/README.md) ·
-[한국어](./docs/ko/README.md) ·
-[Français](./docs/fr/README.md) ·
+[简体中文](../zh-Hans/README.md) ·
+[繁體中文](../zh-Hant/README.md) ·
+[日本語](../ja/README.md) ·
+[한국어](../ko/README.md) ·
+[Français](../fr/README.md) ·
 **Español** ·
-[Русский](./docs/ru/README.md) ·
-[العربية](./docs/ar/README.md)
+[Русский](../ru/README.md) ·
+[العربية](../ar/README.md)
 
 </div>
 <!-- markdownlint-enable MD033 MD041 -->
 **Activos de fórmulas: una sola fuente de verdad, tres superficies, compiladas a Rust.**
 
 > **NOTICE: Este software incluye código generado por inteligencia artificial. Consulte el archivo LICENSE para los términos de la Synthetic Source License, incluidos los requisitos de divulgación de modelos.**
-> Cada línea de código fuente de este repositorio fue generada por modelos de IA bajo dirección humana; ni una sola línea fue escrita a mano. Los modelos implicados se enumeran al final de [LICENSE.txt](LICENSE.txt).
+> Cada línea de código fuente de este repositorio fue generada por modelos de IA bajo dirección humana; ni una sola línea fue escrita a mano. Los modelos implicados se enumeran al final de [LICENSE.txt](https://github.com/celestia-island/himari/blob/master/LICENSE.txt).
 > Cada capacidad reivindicada en este README está respaldada por pruebas de este repositorio y pasó por seis rondas de revisión adversarial independiente — pero **la revisión por IA no sustituye la revisión humana**,
 > y en el momento de escribir esto el contenido matemático no ha sido revisado por un matemático.
 > El nombre proviene de Himari Akayama (Millennium Science School · Veritas) de Blue Archive —
@@ -611,7 +611,7 @@ es una variante que **lleva sus datos**, lo que da tres cosas a la vez.
   `undeclared-symbol`, `no-real-roots`, ...). Las pruebas y los llamadores verifican el código, así que
   un cambio de redacción o una traducción nunca pueden romperlos.
 - **Una representación por idioma** — `err.render(locale)` y `Display` (inglés) producen la frase a
-  partir del catálogo de [i18n.rs](packages/himari/src/i18n.rs). `HIMARI_LANG` / `LC_ALL` / `LANG`
+  partir del catálogo de [i18n.rs](https://github.com/celestia-island/himari/blob/master/packages/himari/src/i18n.rs). `HIMARI_LANG` / `LC_ALL` / `LANG`
   seleccionan el idioma en los bordes CLI y LSP; las nueve locales son las de la organización
   (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `fr`, `es`, `ru`, `ar`).
 - **Compatibilidad con `anyhow`** — `Error` implementa `core::error::Error` (por tanto
