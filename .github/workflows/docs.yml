@@ -65,9 +65,10 @@ jobs:
       # The engine treats a missing bundle as a warning and falls back to the
       # legacy chrome; this site's live artifact still proves the shipped
       # fallback (build_status.json: "lane": "legacy" alongside "ok": true —
-      # a silently degraded site recorded as success; the 64 broken_links in
-      # the same artifact are a separate, pre-existing source-ref diagnostic).
-      # A silent fallback must not ship: the lane
+      # a silently degraded site recorded as success; the same artifact's 64
+      # broken_links are a separate, pre-existing diagnostic — 35 source-ref
+      # links that rewrite correctly + 29 links genuinely missing from the
+      # output). A silent fallback must not ship: the lane
       # assertion below fails the build unless build_status.json says the
       # hikari shell ran. Allowlist on purpose: the engine writes exactly two
       # lane literals ("webui"/"legacy" at v0.3.39), and a future third value
