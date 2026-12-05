@@ -16,8 +16,10 @@ permissions:
 concurrency:
   # One global pages lane with supersede-in-flight, not a per-ref group:
   # this workflow triggers only on master pushes and manual dispatch, so a
-  # per-ref group would never see two refs at once. The block predates the
-  # webui-lane upgrade and stays as it is.
+  # per-ref group would never see two refs at once — and the hub's
+  # `if: github.ref == 'refs/heads/master'` deploy guard would be a
+  # tautology here, which is why this workflow never had it. The block
+  # predates the webui-lane upgrade and stays as it is.
   group: "pages"
   cancel-in-progress: true
 
@@ -62,8 +64,10 @@ jobs:
 
       # The engine treats a missing bundle as a warning and falls back to the
       # legacy chrome; this site's live artifact still proves the shipped
-      # fallback (build_status.json: "lane": "legacy", "ok": true, 64 broken
-      # links recorded as success). A silent fallback must not ship: the lane
+      # fallback (build_status.json: "lane": "legacy" alongside "ok": true —
+      # a silently degraded site recorded as success; the 64 broken_links in
+      # the same artifact are a separate, pre-existing source-ref diagnostic).
+      # A silent fallback must not ship: the lane
       # assertion below fails the build unless build_status.json says the
       # hikari shell ran. Allowlist on purpose: the engine writes exactly two
       # lane literals ("webui"/"legacy" at v0.3.39), and a future third value
