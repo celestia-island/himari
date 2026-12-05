@@ -28,8 +28,8 @@ jobs:
     # The hikari webui shell is rendered at build time through a Node SSR pass
     # over the lagrange webui bundle — that needs lagrange's SOURCES (the
     # bundle is not an npm package), its webui build, and Node. Pinned to the
-    # released tag the live hub runs: floating master would let engine
-    # regressions land on this site before they were reviewed.
+    # released tag this wave's docs-lane pins standardize on: floating master
+    # would let engine regressions land on this site before they were reviewed.
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: celestia-island/lagrange
-          ref: v0.3.39
+          ref: v0.3.43
           path: lagrange
 
       - uses: dtolnay/rust-toolchain@stable
@@ -55,11 +55,17 @@ jobs:
       # packages/webui. LAGRANGE_SKIP_LIVE is the hikari lane's live-demo
       # guard; himari's docs are per-locale READMEs with zero TSX live
       # examples, so skipping them is safe. The toml carries the cname, so
-      # lagrange emits _site/CNAME — no manual echo step.
+      # lagrange emits _site/CNAME — no manual echo step. The strict switch
+      # LAGRANGE_WEBUI_STRICT (lagrange #237) turns a skipped or failed
+      # webui lane into a build failure — the engine-side belt behind the
+      # assert below.
       - name: Build docs through the hikari webui lane
+        env:
+          LAGRANGE_SKIP_LIVE: "1"
+          LAGRANGE_WEBUI_STRICT: "1"
         run: >
           cd lagrange
-          && LAGRANGE_SKIP_LIVE=1 cargo run --release -- build
+          && cargo run --release -- build
           --src "$GITHUB_WORKSPACE/docs" --out "$GITHUB_WORKSPACE/_site"
 
       # The engine treats a missing bundle as a warning and falls back to the
@@ -71,12 +77,13 @@ jobs:
       # assertion below fails the build unless build_status.json says the
       # hikari shell ran. Allowlist on purpose: the engine's success path
       # writes `webui`, while fallback and failed builds write `legacy` /
-      # `unknown` (site.rs:656-658 and :1032 at v0.3.39) — only `webui`
+      # `unknown` (site.rs:786-790 and :1050 at v0.3.43) — only `webui`
       # counts as the shell. Both conjuncts are
       # load-bearing: `ok is True` rejects a build that reported a failure,
       # and `lane == "webui"` rejects every non-shell lane. The path is
       # anchored on $GITHUB_WORKSPACE because each `run:` step starts there —
       # the `cd lagrange` in the build step does not persist.
+      # Kept exactly as-is: now the second belt behind the engine's strict switch above.
       - name: Require the webui lane in build_status.json
         run: |
           python3 - <<'PY'
