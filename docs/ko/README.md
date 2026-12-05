@@ -35,21 +35,21 @@ once the logo lands, then drop this comment. -->
 
 <div align="center">
 
-[简体中文](./docs/zh-Hans/README.md) ·
-[繁體中文](./docs/zh-Hant/README.md) ·
-[日本語](./docs/ja/README.md) ·
+[简体中文](../zh-Hans/README.md) ·
+[繁體中文](../zh-Hant/README.md) ·
+[日本語](../ja/README.md) ·
 **한국어** ·
-[Français](./docs/fr/README.md) ·
-[Español](./docs/es/README.md) ·
-[Русский](./docs/ru/README.md) ·
-[العربية](./docs/ar/README.md)
+[Français](../fr/README.md) ·
+[Español](../es/README.md) ·
+[Русский](../ru/README.md) ·
+[العربية](../ar/README.md)
 
 </div>
 <!-- markdownlint-enable MD033 MD041 -->
 **수식 자산: 하나의 진실 원천, 세 개의 표면, Rust로 컴파일.**
 
 > **NOTICE: 이 소프트웨어에는 인공지능이 생성한 코드가 포함되어 있습니다. 모델 공개 요구사항을 포함한 Synthetic Source License 조건은 LICENSE 파일을 참조하십시오.**
-> 이 저장소의 모든 소스 코드 줄은 사람의 지시 아래 AI 모델이 생성했습니다. 손으로 작성한 줄은 단 하나도 없습니다. 참여한 모델은 [LICENSE.txt](LICENSE.txt) 끝부분에 나열되어 있습니다.
+> 이 저장소의 모든 소스 코드 줄은 사람의 지시 아래 AI 모델이 생성했습니다. 손으로 작성한 줄은 단 하나도 없습니다. 참여한 모델은 [LICENSE.txt](https://github.com/celestia-island/himari/blob/master/LICENSE.txt) 끝부분에 나열되어 있습니다.
 > 이 README에서 주장하는 모든 기능은 이 저장소의 테스트로 뒷받침되며, 여섯 라운드의 독립적 적대적 검토를 거쳤습니다. 그러나 **AI 검토는 사람의 검토를 대체하지 못합니다**.
 > 또한 작성 시점 기준으로 수학적 내용은 수학자의 검토를 받지 않았습니다.
 > 이름은 Blue Archive의 아카야마 히마리(밀레니엄 사이언스 스쿨 · 베리타스)에서 왔습니다.
@@ -612,7 +612,7 @@ crate 의 모든 실패는 하나의 enum `himari::Error` 입니다. 문자열 �
   `no-real-roots` 등)를 돌려줍니다. 테스트와 호출자는 코드를 검증하므로 문구를 바꾸거나 번역해도
   깨지지 않습니다.
 - **언어별 렌더링** — `err.render(locale)` 과 `Display`(영어)가
-  [i18n.rs](packages/himari/src/i18n.rs) 의 카탈로그에서 문장을 만듭니다. CLI 와 LSP 경계에서는
+  [i18n.rs](https://github.com/celestia-island/himari/blob/master/packages/himari/src/i18n.rs) 의 카탈로그에서 문장을 만듭니다. CLI 와 LSP 경계에서는
   `HIMARI_LANG` / `LC_ALL` / `LANG` 으로 선택하며, 아홉 언어는 조직 표준을 따릅니다
   (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `fr`, `es`, `ru`, `ar`).
 - **`anyhow` 호환** — `Error` 는 `core::error::Error`(`std` 에서는 `std::error::Error`)를 구현하고

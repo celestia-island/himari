@@ -49,7 +49,7 @@ once the logo lands, then drop this comment. -->
 <!-- markdownlint-enable MD033 MD041 -->
 
 > **NOTICE: 本ソフトウェアには人工知能が生成したコードが含まれています。ライセンス条件（モデルの開示要件を含む）については LICENSE ファイルを参照してください。**
-> 本リポジトリのソースコードは一行残らず、人間の指示のもとで AI モデルが生成しました。手書きの行は一行もありません。関与したモデルは [LICENSE.txt](LICENSE.txt) の末尾に列挙されています。
+> 本リポジトリのソースコードは一行残らず、人間の指示のもとで AI モデルが生成しました。手書きの行は一行もありません。関与したモデルは [LICENSE.txt](https://github.com/celestia-island/himari/blob/master/LICENSE.txt) の末尾に列挙されています。
 > 本 README で主張している能力はすべて本リポジトリのテストに裏付けられ、六ラウンドの独立した敵対的レビューを経ています——ただし**AI によるレビューは人間のレビューの代わりにはなりません**。
 > また、執筆時点で数学的な内容は数学者によるレビューを受けていません。
 > 名前はブルーアーカイブの秋山ヒマリ（Himari Akayama、ミレニアムサイエンススクール · ヴェリタス）に由来します——
@@ -611,7 +611,7 @@ crate 内のあらゆる失敗は 1 つの enum `himari::Error` です。文字�
   `undeclared-symbol`、`no-real-roots` など）を返します。テストと利用者はコードを検証するので、
   文言の変更や翻訳で壊れることはありません。
 - **言語ごとの描画** —— `err.render(locale)` と `Display`（英語）が
-  [i18n.rs](packages/himari/src/i18n.rs) のカタログから文を生成します。CLI と LSP の境界では
+  [i18n.rs](https://github.com/celestia-island/himari/blob/master/packages/himari/src/i18n.rs) のカタログから文を生成します。CLI と LSP の境界では
   `HIMARI_LANG` / `LC_ALL` / `LANG` で選択でき、9 言語は組織の定めに従います
   （`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`fr`、`es`、`ru`、`ar`）。
 - **`anyhow` 互換** —— `Error` は `core::error::Error`（`std` では `std::error::Error`）を実装し、

@@ -49,7 +49,7 @@ once the logo lands, then drop this comment. -->
 <!-- markdownlint-enable MD033 MD041 -->
 
 > **NOTICE：本软件包含由人工智能生成的代码。许可条款（含模型披露要求）见 LICENSE 文件（Synthetic Source License）。**
-> 本仓库的每一行源码都由 AI 模型在人类指导下生成，没有一行是手写的。参与的模型列于 [LICENSE.txt](LICENSE.txt) 末尾。
+> 本仓库的每一行源码都由 AI 模型在人类指导下生成，没有一行是手写的。参与的模型列于 [LICENSE.txt](https://github.com/celestia-island/himari/blob/master/LICENSE.txt) 末尾。
 > 本 README 声称的每一项能力都有本仓库中的测试作为支撑，并经过了六轮独立的对抗式审查——但**AI 审查不能替代人类审查**，
 > 且截至撰写时，数学内容尚未经数学家审阅。
 > 名字取自 Blue Archive 的秋山阳奈（Himari Akayama，千年科学学园 · Veritas）——
@@ -609,7 +609,7 @@ crate 里每个失败都是同一个枚举 `himari::Error`。它不是一堆字�
 
 - **稳定码** —— `err.code()` 返回 kebab-case 标识（`dimension-mismatch`、`undeclared-symbol`、
   `no-real-roots`……）。测试与调用方断言码，所以改措辞或换语言都不会敲碎它们。
-- **按语言渲染** —— `err.render(locale)` 与 `Display`（英文）从 [i18n.rs](packages/himari/src/i18n.rs)
+- **按语言渲染** —— `err.render(locale)` 与 `Display`（英文）从 [i18n.rs](https://github.com/celestia-island/himari/blob/master/packages/himari/src/i18n.rs)
   的目录生成句子。CLI 与 LSP 边缘用 `HIMARI_LANG` / `LC_ALL` / `LANG` 选择；九语即组织的
   （`en`、`zh-Hans`、`zh-Hant`、`ja`、`ko`、`fr`、`es`、`ru`、`ar`）。
 - **与 `anyhow` 兼容** —— `Error` 实现 `core::error::Error`（`std` 下即 `std::error::Error`），
