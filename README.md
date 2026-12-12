@@ -3,7 +3,7 @@
 
 <h1 align="center">Himari</h1>
 
-<p align="center"><strong>Formula assets: one source of truth, three surfaces, compiled into Rust.</strong></p>
+<p align="center"><strong>From formulas to typed Rust code</strong></p>
 
 <div align="center">
 <!-- CI -->
@@ -57,7 +57,7 @@ checked-in build.rs artifact — with the seven base quantities (kg·m·s·A·K�
 compile time: `m + s` does not compile. The capability list, the language guide and the error
 catalogue live in [the documentation](https://celestia-island.github.io/himari/).
 
-## Quickstart
+## Quick start
 
 ```bash
 cargo add himari himari-macros
