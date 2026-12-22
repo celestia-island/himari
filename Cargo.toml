@@ -53,12 +53,12 @@ keywords = ["formula", "units", "dimensions", "codegen", "latex"]
 
 [workspace.dependencies]
 
-himari = { path = "packages/himari", version = "0.1", default-features = false }
-himari-buildhelper = { path = "packages/buildhelper", version = "0.1" }
-himari-latex = { path = "packages/latex", version = "0.1", default-features = false }
-himari-loader = { path = "packages/loader", version = "0.1" }
-himari-macros = { path = "packages/macros", version = "0.1" }
-himari-matlab = { path = "packages/matlab", version = "0.1", default-features = false }
+himari = { path = "packages/himari", version = "^0.1", default-features = false }
+himari-buildhelper = { path = "packages/buildhelper", version = "^0.1" }
+himari-latex = { path = "packages/latex", version = "^0.1", default-features = false }
+himari-loader = { path = "packages/loader", version = "^0.1" }
+himari-macros = { path = "packages/macros", version = "^0.1" }
+himari-matlab = { path = "packages/matlab", version = "^0.1", default-features = false }
 
 libm = "^0.2"
 pest_derive = { version = "^2", default-features = false }

@@ -13,8 +13,8 @@ publish = false
 # SPIR-V back end. Nothing in `packages/himari` (or any published crate) depends on either.
 [dependencies]
 himari = { workspace = true, features = ["std"] }
-naga = { version = "30.0", default-features = false, features = ["wgsl-in", "spv-out"] }
-ash = { version = "0.38", default-features = false, features = ["loaded", "std"] }
+naga = { version = "^30", default-features = false, features = ["wgsl-in", "spv-out"] }
+ash = { version = "^0.38", default-features = false, features = ["loaded", "std"] }
 
 [[bin]]
 name = "himari-gpu-verify"
