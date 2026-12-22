@@ -22,7 +22,7 @@ himari-matlab = { workspace = true, features = ["std"] }
 [dev-dependencies]
 
 # naga 默认不带任何前端：WGSL 解析器在它自己的 `wgsl-in` feature 后面
-naga = { version = "30.0", default-features = false, features = ["wgsl-in"] }
+naga = { version = "^30", default-features = false, features = ["wgsl-in"] }
 [features]
 default = []
 # `cargo test -p himari-check --features wgsl-compile` 才真编译 WGSL

@@ -27,4 +27,4 @@ himari-loader = { workspace = true }
 
 # serde_json is used as a standalone value tree (`Value`) only. The wire format
 # is small and fully specified in one place, so no derive machinery is needed.
-serde_json = { version = "1.0" }
+serde_json = { version = "^1" }
