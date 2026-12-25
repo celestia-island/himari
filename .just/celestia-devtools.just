@@ -6,7 +6,7 @@
 # parse the justfile before fetch, so your own recipes always work.
 #
 # Stage or refresh it with:  just fetch
-# Version: 0.7.1
+# Version: 0.7.2
 #
 # All recipes and variables are overridable — redefine anything after the
 # `import?` line in your justfile to customize it.
@@ -31,7 +31,12 @@
 # one command per line, no `&&`/`||`/`$()`/line-continuations. Bash-syntax
 # logic belongs in the CLI, or in a `[script('python')]` body at most.
 
-set allow-duplicate-variables := true
+# A shared recipe file must not re-`set` anything: `just` refuses a `set`
+# that the importing justfile also declares ("redefined on line N"), and every
+# consumer that overrides a shared variable already declares
+# `set allow-duplicate-variables` itself. #304 added the line for those
+# overrides; it breaks exactly the checkouts that both stage this file and
+# declare that setting themselves.
 
 # ── Tool resolution ───────────────────────────────────────────────────────────
 
@@ -323,7 +328,7 @@ qemu-ensure *ARGS='':
 
 # ── Environment preflight ────────────────────────────────────────────────────
 #
-# Verify required dev tools are present BEFORE a facility (pglite, build,
+# Verify required dev tools are present BEFORE a facility (db, build,
 # cross-compile, …) actually needs them, so the user gets one actionable
 # hint ("missing node → run just wsl-ensure") instead of a stack trace.
 #
@@ -333,19 +338,22 @@ qemu-ensure *ARGS='':
 preflight *REQS='':
     {{ _devtools }} preflight {{REQS}}
 
-# ── Shared temporary PGlite ──────────────────────────────────────────────────
+# ── Shared temporary databases ───────────────────────────────────────────────
 #
-# Spawn a real embedded Postgres (PGlite WASM + pgvector) over the PG wire
-# protocol, shared between entelecheia and shittim-chest for tests / mock
-# backends. Zero Docker / system-postgres; data is in-memory unless --persist.
+# One CLI for both backends:
+#   turso — a database FILE (no process); the default for DB tests that need no
+#           server-side PostgreSQL feature (ledger R9: used the pg way).
+#   pg    — a real embedded PostgreSQL (initdb + pg_ctl + pgvector) for the
+#           tests that DO need advisory locks / pgvector / plpgsql.
 #
-#   just pglite start              spawn, print DATABASE_URL (auto free port)
-#   just pglite start --port 5433  pin a port
-#   just pglite start --persist ./pgdata   keep data across restarts
-#   just pglite stop               stop the recorded instance
-#   just pglite status             is one running? prints JSON
-pglite *ARGS='':
-    {{ _devtools }} pglite {{ARGS}}
+#   just db turso start            seed a file, print its file: URL (last line)
+#   just db turso stop             forget the recorded instance
+#   just db turso status           is one recorded? prints JSON
+#   just db pg start --port 5433   spawn PostgreSQL, print its DSN
+#   just db pg stop                stop the recorded server
+#   just db pg status              is one running? prints JSON
+db *ARGS='':
+    {{ _devtools }} db {{ARGS}}
 
 # ── npx precompiled distribution ─────────────────────────────────────────────
 #
